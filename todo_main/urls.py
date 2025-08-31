@@ -15,15 +15,9 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.contrib import admin
-from django.urls import path
-from todo_main import views
+from django.urls import path, include
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('', views.home, name='home'),
-    path('add/', views.add_task, name='add_task'),
-    path('complete/<int:task_id>/', views.mark_as_done, name='mark_as_done'),
-    path('undone/<int:task_id>/', views.mark_as_undone, name='undone'),  # <-- NEW
-    path('delete/<int:task_id>/', views.delete_task, name='delete_task'),
-    path('edit/<int:task_id>/', views.edit_task, name='edit_task'),
+    path('', include('todo.urls')),  # Include the todo app URLs
 ]

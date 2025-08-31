@@ -1,20 +1,32 @@
+# Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[cod]
-*.pyo
-*.pyd
-*.db
-*.sqlite3
 
-
+# Virtual environment
 env/
 venv/
-ENV/
-*.egg-info/
 
+# Django database & log files
+db.sqlite3
+*.log
 
-staticfiles/
+# Django migrations (optional to track, usually safe to ignore)
+*/migrations/*.pyc
+*/migrations/__pycache__/
+
+# Media files (user uploads)
 media/
 
+# Static files (collected)
+staticfiles/
 
+# IDEs
 .vscode/
 .idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Environment variables
+.env
